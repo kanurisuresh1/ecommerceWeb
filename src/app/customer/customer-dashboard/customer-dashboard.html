@@ -1,0 +1,78 @@
+<mat-toolbar class="navbar yellow-navbar">
+
+  <span class="logo" (click)="navigateDashboard()">ShopMate</span>
+
+  <button mat-button [matMenuTriggerFor]="categoriesMenu">Categories</button>
+  <mat-menu #categoriesMenu="matMenu">
+    <!-- <button mat-menu-item>Cart</button> -->
+    <button mat-menu-item (click)="navigateProduct()">Product</button>
+    <button mat-menu-item>Fashion</button>
+    <button mat-menu-item>Home & Kitchen</button>
+    <button mat-menu-item>Sports</button>
+  </mat-menu>
+
+  <span class="spacer"></span>
+
+  <button mat-icon-button>
+    <mat-icon>favorite</mat-icon>
+  </button>
+
+  <button mat-icon-button>
+    <mat-icon matBadge="3" matBadgeColor="warn" (click)="navigateCatr()">shopping_cart</mat-icon>
+  </button>
+
+  <button mat-icon-button [matMenuTriggerFor]="roleMenu">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+  <mat-menu #roleMenu="matMenu">
+    <button mat-menu-item>Customer</button>
+    <button mat-menu-item (click)="logout()">LogOut</button>
+  </mat-menu>
+
+</mat-toolbar>
+<div>
+<router-outlet/>
+ @if (showDiv) {
+  <form [formGroup]="searchProductForm" class="search-form" (submit)="submitForm()">
+  <mat-form-field appearance="outline" class="search-field">
+    <input matInput  formControlName="title" placeholder="Search for products..." />
+    <button mat-button matSuffix color="primary" [disabled]="searchProductForm.invalid">
+      <mat-icon>search</mat-icon>
+    </button>
+  </mat-form-field>
+ </form>
+ <div class="Product-list" >
+
+     @for (product of products; track product) {
+          <mat-card class="Product-card" >
+           <div class="product-img">
+            @if (product.processedImg) {
+              <img [src]="product.processedImg" [alt]="product.name">
+            } @else {
+              <div class="no-image-placeholder">No Image</div>
+            }
+           </div>
+           <div class="product-details">
+            <h2 class="product-name">{{product.name}}</h2>
+            <p class="product-description">{{product.description}}</p>
+            <mat-divider></mat-divider>
+            <div class="product-info">
+              <span class="info-lable">price:</span>
+              <span class="info-value">${{product.price}}</span>
+              <span class="info-lable">Category:</span>
+              <span class="info-value">{{product.categoryName}}</span>
+            </div>
+             <mat-divider></mat-divider>
+             <div class="action">
+             <button mat-raised-button color="primary" class="update-button" (click)="addToCart(product.id)">Add to Cart</button>
+               <!-- <button mat-raised-button color="accent" class="update-button">UPDATE</button>
+              <button mat-raised-button color="warn" class="delete-button" >DELETE</button> -->
+             </div>
+           </div>
+          </mat-card>
+        }
+</div>
+ }
+
+</div>
+

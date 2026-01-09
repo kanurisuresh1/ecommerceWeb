@@ -1,0 +1,44 @@
+.container {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+  padding: 20px;
+}
+
+mat-card {
+  width: 450px;
+  padding: 20px;
+}
+
+mat-card-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.form-field {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.order-button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.close-button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* Optional: Make the textarea taller */
+textarea.form-control {
+  min-height: 100px;
+}
+
+/* Optional: Slight rounding and shadow for modern look */
+mat-card {
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}

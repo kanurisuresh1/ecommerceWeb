@@ -1,0 +1,76 @@
+@if (cartItems.length > 0) {
+<div class="cart-container">
+  <div class="cart-items-section">
+    @for (cartItem of cartItems; track cartItem) {
+    <div class="cart-item">
+      <div class="product-info">
+        <div class="product-image">
+          <img [src]="cartItem.processedImg" alt="{{cartItem.productName}}">
+        </div>
+        <div class="product-details">
+          <div class="item-row">
+            <div class="item-name" [ngClass]="{'highlight':cartItem.highlighted}">
+              {{cartItem.productName}}
+            </div>
+            <div class="item-price">${{cartItem.price}}</div>
+            <div class="quantity-controls">
+              <button mat-icon-button 
+                      [disabled]="cartItem.quantity == 1"
+                      (click)="decreaseQuantity(cartItem.productId)">
+                <mat-icon>remove_circle_outline</mat-icon>
+              </button>
+              <span class="quantity">{{cartItem.quantity}}</span>
+              <button mat-icon-button 
+                      (click)="increaseQuantity(cartItem.productId)">
+                <mat-icon>add_circle_outline</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+
+  <div class="order-summary-section">
+    <div class="coupon-section">
+      <form [formGroup]="couponForm" (ngSubmit)="applyCoupn()">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Coupon Code</mat-label>
+          <input class="form-control" formControlName="code" type="text" />
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="submit">
+          Apply Coupon
+        </button>
+      </form>
+    </div>
+
+    <div class="order-details">
+      <div class="total-price">
+        <span>Amount:</span>
+        <span>${{order.amount}}</span>
+      </div>
+      @if(order.couponName != null){
+      <div class="total-price coupon-applied">
+        <span>Coupon Applied:</span>
+        <span>{{order.couponName}}</span>
+      </div>
+      }
+      <div class="total-price final-amount">
+        <span>Total Amount:</span>
+        <span>${{order.totalAmount}}</span>
+      </div>
+      <div class="place-order-section">
+        <button mat-raised-button color="primary" (click)="placeOrder()">
+          Place Order
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+} @else {
+<div class="emptyCart">
+  <mat-icon class="icon">remove_shopping_cart</mat-icon>
+  <span>Your cart is empty. Nothing to see here.</span>
+</div>
+}

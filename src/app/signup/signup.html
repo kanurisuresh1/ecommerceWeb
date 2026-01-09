@@ -1,0 +1,41 @@
+<div class="auth-container">
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title>Sign Up</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <form [formGroup]="signupForm">
+                <mat-form-field>
+                    <mat-label>Name</mat-label>
+                    <input  placeholder="Name" class="form-control" formControlName="name" required>
+                    <!-- <mat-error *ngIf="signupForm.get('name').hasError('required')">Name is required</mat-error> -->
+                </mat-form-field>
+                <mat-form-field>
+                    <mat-label>Email</mat-label>
+                    <input placeholder="Email" class="form-control" formControlName="email" required>
+                    <!-- <mat-error *ngIf="signupForm.get('email').hasError('required')">Email is required</mat-error> -->
+                </mat-form-field>
+                <mat-form-field>
+                    <mat-label>Password</mat-label>
+                    <input placeholder="Password" [type]="hidePassword ? 'password' : 'text'" class="form-control" formControlName="password" required>
+                    <button mat-icon-button matSuffix (click)="togglePasswordVisibility()">
+                        <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                    </button>
+                    <!-- <mat-error *ngIf="signupForm.get('password').hasError('required')">Password is required</mat-error> -->
+                </mat-form-field>
+                <mat-form-field>
+                    <mat-label>Confirm Password</mat-label>
+                    <input placeholder="Confirm Password" [type]="hideConfirmPassword ? 'password' : 'text'" formControlName="confirmPassword" class="form-control" required>
+                    <button mat-icon-button matSuffix (click)="toggleConfirmPasswordVisibility()">
+                        <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                    </button>
+                    <!-- <mat-error *ngIf="signupForm.get('confirmPassword').hasError('required')">Confirm Password is required</mat-error> -->
+                </mat-form-field>
+                <button mat-raised-button color="primary" [disabled]="signupForm.invalid" (click)="onSubmit()">Sign Up</button>
+            </form>
+     <p class="switch-link">
+      Already have an account? <a class="routerLink" routerLink="/login">Login</a>
+    </p>
+        </mat-card-content>
+    </mat-card>
+</div>

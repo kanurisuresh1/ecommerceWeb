@@ -1,0 +1,45 @@
+<div class="container">
+    <h2>Add Product</h2>
+    <form [formGroup]="productForm" (ngSubmit)="addProduct()">
+        <div class="file-upload-contailner">
+          <label class="file-upload-label">
+            <span>Upload Image</span>
+            <input type="file" id="fileInput" (change)="onFileSelected($event)" hidden>
+            <mat-icon>attach_file</mat-icon>
+          </label>
+          @if(selectedFileName) {
+            <div class="image-preview">
+                <div class="circle-image">
+                    <img [src]="imagePreview" alt="" class="preview-image">
+                </div>
+            </div>
+          }
+        </div>
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Select Category</mat-label>
+            <mat-select formControlName="categoryId" name="categoryId">
+              @for (cat of categories; track cat) {
+                    <mat-option [value]="cat.id">
+                        {{ cat.name }}
+                    </mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label for="productName">Product Name:</mat-label>
+            <input matInput type="text" formControlName="productName" placeholder="Enter product name">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label for="productName">Product Price:</mat-label>
+            <input matInput type="text"  formControlName="productPrice" placeholder="Enter product price">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label for="productDescription">Description:</mat-label>
+            <textarea matInput  formControlName="productDescription" placeholder="Enter product description"></textarea>
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="submit">Add Product</button>
+</form>
+</div>
